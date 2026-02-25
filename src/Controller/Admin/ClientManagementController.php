@@ -14,6 +14,7 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface; 
 
 #[Route('/admin/clients')]
 #[IsGranted('ROLE_ADMIN')]
@@ -41,11 +42,11 @@ class ClientManagementController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            // Generate temporary password
+            // Générer mot de passe temporaire
             $temporaryPassword = $passwordGenerator->generateTemporaryPassword();
             $client->setPassword($passwordHasher->hashPassword($client, $temporaryPassword));
 
-            // Create wallet for new client with initial balance of 500€
+            // Créer le wallet pour le client avec solde initial de 500€
             $wallet = new Wallet();
             $wallet->setBalance('500.00');
             $wallet->setClient($client);
@@ -55,9 +56,9 @@ class ClientManagementController extends AbstractController
             $entityManager->persist($wallet);
             $entityManager->flush();
 
-            // Display temporary password to admin
-            $this->addFlash('success', 'Client created successfully.');
-            $this->addFlash('info', 'Temporary password: ' . $temporaryPassword);
+            // Afficher le mot de passe temporaire à l'admin
+            $this->addFlash('success', 'Client créé avec succès.');
+            $this->addFlash('info', 'Mot de passe temporaire : ' . $temporaryPassword);
 
             return $this->redirectToRoute('admin_clients');
         }
@@ -101,7 +102,7 @@ class ClientManagementController extends AbstractController
             $client->setUpdatedAt(new \DateTimeImmutable());
             $entityManager->flush();
 
-            $this->addFlash('success', 'Client updated successfully.');
+            $this->addFlash('success', 'Client mis à jour avec succès.');
 
             return $this->redirectToRoute('admin_clients');
         }
@@ -122,7 +123,7 @@ class ClientManagementController extends AbstractController
             $entityManager->remove($client);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Client deleted successfully.');
+            $this->addFlash('success', 'Client supprimé avec succès.');
         }
 
         return $this->redirectToRoute('admin_clients');
@@ -139,7 +140,7 @@ class ClientManagementController extends AbstractController
             $client->setUpdatedAt(new \DateTimeImmutable());
             $entityManager->flush();
 
-            $this->addFlash('success', 'Client status updated successfully.');
+            $this->addFlash('success', 'Statut du client mis à jour avec succès.');
         }
 
         return $this->redirectToRoute('admin_clients');
