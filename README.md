@@ -89,7 +89,7 @@ git --version
 
 ### Étape 1 — Cloner le dépôt
 ```bash
-git clone https://github.com/Raoul-Ekwa/bitChest.git
+git clone https://github.com/NzetemMartin/bitchest.git
 cd bitChest
 ```
 
@@ -172,7 +172,7 @@ Ouvrir le navigateur sur : **http://127.0.0.1:8000**
 
 ```bash
 # 1. Cloner
-git clone https://github.com/Raoul-Ekwa/bitChest.git && cd bitChest
+git clone https://github.com/NzetemMartin/bitchest.git && cd bitChest
 
 # 2. Dépendances
 composer install
