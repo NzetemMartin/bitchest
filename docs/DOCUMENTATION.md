@@ -311,7 +311,7 @@ Quand vous achetez plusieurs fois la même crypto à des prix différents, BitCh
 
 ```bash
 # 1. Cloner le projet
-git clone https://github.com/Raoul-Ekwa/bitChest.git
+git clone https://github.com/NzetemMartin/bitchest.git
 cd bitChest
 
 # 2. Installer les dépendances PHP
